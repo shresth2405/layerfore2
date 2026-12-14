@@ -1,134 +1,209 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+import { getBackendUrl } from '@/lib/backendUrl';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [authRequired, setAuthRequired] = useState(false);
+  const [syncingId, setSyncingId] = useState(null);
+  const [syncNotice, setSyncNotice] = useState('');
 
-  useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        const res = await axios.get(`${BACKEND_URL}/customer/orderHistory`, {
-          withCredentials: true,
-        });
-        const history = res.data?.data?.orderHistory;
-        setOrders(Array.isArray(history) ? history : []);
-      } catch (err) {
-        console.error("Error fetching orders:", err);
-        setOrders([]);
-      } finally {
-        setLoading(false);
+  const fetchOrders = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get(`${getBackendUrl()}/customer/orderHistory`, {
+        withCredentials: true,
+      });
+      const history = res.data?.data?.orderHistory;
+      setOrders(Array.isArray(history) ? history : []);
+      setAuthRequired(false);
+    } catch (err) {
+      if (err.response?.status === 401) {
+        setAuthRequired(true);
+      } else {
+        console.error('Error fetching orders:', err);
       }
-    };
-
-    fetchOrders();
+      setOrders([]);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const getStatusColor = (status) => {
+  useEffect(() => {
+    fetchOrders();
+    const handleAuthChange = () => fetchOrders();
+    window.addEventListener('layerforge-auth-change', handleAuthChange);
+    return () => window.removeEventListener('layerforge-auth-change', handleAuthChange);
+  }, [fetchOrders]);
+
+  const handleSyncPayment = async (orderId) => {
+    setSyncingId(orderId);
+    setSyncNotice('');
+    try {
+      const res = await axios.post(
+        `${getBackendUrl()}/order/sync/${orderId}`,
+        {},
+        { withCredentials: true }
+      );
+      if (res.data?.data) {
+        setOrders((prev) => prev.map((o) => (o._id === orderId ? res.data.data : o)));
+      }
+      setSyncNotice(res.data?.message || 'Checked Razorpay payment status.');
+    } catch (err) {
+      setSyncNotice(err.response?.data?.message || 'Unable to verify payment status right now.');
+    } finally {
+      setSyncingId(null);
+    }
+  };
+
+  const getStatusClass = (status) => {
     switch (status?.toLowerCase()) {
-      case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'cancelled':
-        return 'bg-red-100 text-red-800';
       case 'delivered':
-        return 'bg-green-100 text-green-800';
+      case 'paid':
+        return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300';
+      case 'cancelled':
+        return 'border-red-500/30 bg-red-500/10 text-red-300';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'border-amber-400/30 bg-amber-400/10 text-amber-300';
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen flex justify-center items-center text-white">
-        <p>Loading your orders...</p>
+      <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6">
+        <div className="mx-auto max-w-5xl space-y-4 animate-pulse">
+          <div className="h-9 w-48 rounded bg-white/10" />
+          {[1, 2].map((i) => (
+            <div key={i} className="h-44 rounded-xl border border-white/[0.08] bg-[#11151d]" />
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-bold mb-8 text-white">Your Orders</h1>
-
-      {orders.length === 0 ? (
-        <div className="text-center py-12 text-gray-400">
-          <p>You haven't placed any orders yet.</p>
+    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 border-b border-white/[0.08] pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            Fulfillment &amp; Invoices
+          </p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Your Orders
+          </h1>
         </div>
-      ) : (
-        <div className="space-y-6">
-          {orders.map((order) => (
-            <div
-              key={order._id}
-              className="border border-white/20 bg-white/5 backdrop-blur-md text-white rounded-lg p-6"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold">Order #{order._id.slice(-6)}</h3>
-                  <p className="text-gray-400">
-                    Placed on {new Date(order.orderDate).toLocaleDateString()}
-                  </p>
-                  <p className="text-gray-400">Address: {order.address}</p>
-                  <p className="text-gray-400">Payment: {order.paymentStatus || 'Pending'}</p>
-                </div>
-                <span
-                  className={`px-3 py-1 rounded-full text-sm ${getStatusColor(order.status)}`}
-                >
-                  {order.status}
-                </span>
-              </div>
 
-              {/* Item List */}
-              <div className="border-t border-b py-4 my-4 border-white/10 space-y-4">
-                {order.items.map((item, idx) => (
-                  <div
-                    key={`item-${order._id}-${idx}`}
-                    className="flex justify-between items-center py-2"
-                  >
-                    <div className="flex gap-4 items-center">
-                      <img
-                        src={item.thumbnail}
-                        alt={item.productName}
-                        className="w-12 h-12 object-cover rounded"
-                      />
-                      <div>
-                        <p className="font-medium">{item.productName}</p>
-                        <p className="text-gray-400">Qty: {item.quantity}</p>
-                      </div>
-                    </div>
-                    <p className="font-medium">₹{item.subtotal}</p>
+        {syncNotice && (
+          <div className="mb-6 rounded-xl border border-sky-500/40 bg-sky-500/10 p-4 text-sm text-sky-200">
+            {syncNotice}
+          </div>
+        )}
+
+        {authRequired ? (
+          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center text-sm text-zinc-300">
+            Please sign in using the profile menu in the top-right to view your order history.
+          </div>
+        ) : orders.length === 0 ? (
+          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center text-sm text-zinc-400">
+            You haven&apos;t placed any orders yet.
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {orders.map((order) => (
+              <div
+                key={order._id}
+                className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
+                  <div>
+                    <h2 className="font-mono text-base font-semibold text-white">
+                      Order #{order._id.slice(-6)}
+                    </h2>
+                    <p className="mt-1 text-xs text-zinc-400">
+                      Placed {new Date(order.orderDate).toLocaleDateString()} &middot; {order.address}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-zinc-400">
+                      Payment: <span className="text-zinc-200">{order.paymentStatus || 'Pending'}</span>
+                    </p>
                   </div>
-                ))}
-              </div>
-
-              <div className="flex justify-between items-center font-semibold">
-                <p>Total Items</p>
-                <p>{order.totalItems}</p>
-              </div>
-
-              <div className="flex justify-between items-center font-semibold mt-2">
-                <p>Total Amount</p>
-                <p>₹{order.totalAmount}</p>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-4">
-                {order.invoice && (
-                  <a
-                    href={order.invoice}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-green-400 hover:underline"
+                  <span
+                    className={`rounded-md border px-2.5 py-1 font-mono text-xs uppercase tracking-wider ${getStatusClass(
+                      order.status
+                    )}`}
                   >
-                    Download Invoice
-                  </a>
-                )}
+                    {order.status}
+                  </span>
+                </div>
+
+                <div className="divide-y divide-white/[0.06] py-3">
+                  {order.items.map((item, idx) => (
+                    <div
+                      key={`item-${order._id}-${idx}`}
+                      className="flex items-center justify-between py-3"
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <img
+                          src={item.thumbnail || '/images/product-printing.jpg'}
+                          alt={item.productName}
+                          referrerPolicy="no-referrer"
+                          className="h-12 w-12 rounded-lg border border-white/10 object-cover bg-[#080a0f]"
+                        />
+                        <div>
+                          <p className="text-sm font-medium text-white">{item.productName}</p>
+                          <p className="font-mono text-xs text-zinc-400 tabular-nums">
+                            Qty: {item.quantity}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="font-mono text-sm font-medium text-zinc-200 tabular-nums">
+                        ₹{item.subtotal}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border-t border-white/[0.08] pt-4 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-6 text-sm">
+                    <span className="text-zinc-400">
+                      Items: <strong className="font-mono text-white tabular-nums">{order.totalItems}</strong>
+                    </span>
+                    <span className="text-zinc-400">
+                      Total:{' '}
+                      <strong className="font-mono text-white tabular-nums">₹{order.totalAmount}</strong>
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    {order.invoice && (
+                      <a
+                        href={order.invoice}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
+                      >
+                        Download Invoice
+                      </a>
+                    )}
+                    {order.paymentStatus !== 'Paid' && order.mode === 'live' && (
+                      <button
+                        type="button"
+                        onClick={() => handleSyncPayment(order._id)}
+                        disabled={syncingId === order._id}
+                        className="rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:opacity-50"
+                      >
+                        {syncingId === order._id ? 'Checking Razorpay...' : 'Verify Payment Status'}
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,12 +1,13 @@
 export const products = [
   {
+    _id: "1",
     id: 1,
     productName: "Professional 3D Printing",
     description: "High-quality 3D printing service with industrial-grade materials",
     price: 299.99,
     category: "printing",
     materials: ["PLA", "ABS", "PETG"],
-    thumbnail: '/window.svg',
+    thumbnail: '/images/product-printing.jpg',
     specs: {
       resolution: "50-100 microns",
       buildVolume: "250 x 250 x 300 mm",
@@ -21,13 +22,14 @@ export const products = [
     ]
   },
   {
+    _id: "2",
     id: 2,
     productName: "Rapid Prototyping",
     description: "Quick turnaround prototyping service with expert consultation",
     price: 199.99,
     category: "prototyping",
     materials: ["Resin", "Nylon", "TPU"],
-    thumbnail: '/globe.svg',
+    thumbnail: '/images/product-prototyping.jpg',
     specs: {
       accuracy: "±0.1mm",
       minFeatureSize: "0.2mm",
@@ -42,13 +44,14 @@ export const products = [
     ]
   },
   {
+    _id: "3",
     id: 3,
     productName: "Custom Manufacturing",
     description: "Tailored manufacturing solutions for your specific needs",
     price: 499.99,
     category: "manufacturing",
     materials: ["Metal", "Composite", "Ceramic"],
-    thumbnail: '/file.svg',
+    thumbnail: '/images/product-manufacturing.jpg',
     specs: {
       batchSize: "1-1000 units",
       quality: "ISO 9001:2015",

@@ -1,124 +1,162 @@
 'use client';
 
-import axios from "axios";
-import { useState } from "react";
+import axios from 'axios';
+import { useState } from 'react';
+import { getBackendUrl } from '@/lib/backendUrl';
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const PILLARS = [
+  {
+    code: '01',
+    title: 'Design for Additive Manufacturing',
+    description:
+      'Wall thickness audits, lattice lightweighting, overhang mitigation, and tolerance stack reviews.',
+  },
+  {
+    code: '02',
+    title: 'Material & Process Selection',
+    description:
+      'Match thermal, chemical, and tensile specs across PA12-CF, SLA photopolymers, ASA, and PETG.',
+  },
+  {
+    code: '03',
+    title: 'Batch Production Scaling',
+    description:
+      'Transition seamlessly from functional prototypes to repeatability-verified ISO 9001:2015 batches.',
+  },
+];
 
 export default function ConsultancyPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(null);
+  const [feedback, setFeedback] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setSuccess(null);
+    setFeedback(null);
 
     try {
-      const res = await axios.post(`${BACKEND_URL}/mail/send`, {
-        name,
-        email,
-        message
-      },{withCredentials: true  });
+      const res = await axios.post(
+        `${getBackendUrl()}/mail/send`,
+        {
+          name,
+          email,
+          message,
+        },
+        { withCredentials: true }
+      );
 
-      console.log("Email sent successfully:", res.data);
-      setSuccess("Email sent successfully!");
+      setFeedback({
+        type: 'success',
+        text: res.data?.message || 'Consultation inquiry sent successfully!',
+      });
 
-      // Clear form
       setName('');
       setEmail('');
       setMessage('');
     } catch (error) {
-      console.error("Error sending email:", error);
-      setSuccess("Failed to send email. Please try again.");
+      setFeedback({
+        type: 'error',
+        text: error.response?.data?.message || 'Failed to send email. Please try again.',
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 text-white">
-      <h1 className="text-4xl font-bold mb-8">Consultancy Services</h1>
-
-      <div className="grid bg-black grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div className="p-6 border rounded-lg">
-          <h3 className="text-xl font-semibold mb-4">Technical Consulting</h3>
-          <p className="text-gray-300">
-            Expert guidance on technical implementation, architecture design, and best practices.
+    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 border-b border-white/[0.08] pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            Engineering Advisory
+          </p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Consultancy Services
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+            Work with our application engineers on tolerances, enclosures, materials, and production tooling.
           </p>
         </div>
-        <div className="p-6 border rounded-lg">
-          <h3 className="text-xl font-semibold mb-4">Product Development</h3>
-          <p className="text-gray-300">
-            End-to-end support for product development, from ideation to launch.
-          </p>
+
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {PILLARS.map((item) => (
+            <div
+              key={item.code}
+              className="rounded-xl border border-white/[0.08] bg-[#11151d] p-6"
+            >
+              <span className="font-mono text-xs font-semibold text-amber-400">{item.code}</span>
+              <h2 className="mt-3 text-lg font-semibold text-white">{item.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.description}</p>
+            </div>
+          ))}
         </div>
-        <div className="p-6 border rounded-lg">
-          <h3 className="text-xl font-semibold mb-4">Process Optimization</h3>
-          <p className="text-gray-300">
-            Streamline your manufacturing and development processes for maximum efficiency.
+
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6 sm:p-8">
+          <h2 className="text-xl font-semibold text-white mb-1">Schedule a Consultation</h2>
+          <p className="text-xs text-zinc-400 mb-6">
+            Send your project requirements and our engineering team will respond via email.
           </p>
-        </div>
-      </div>
 
-      <div className="bg-black p-8 rounded-lg border border-white/10">
-        <h2 className="text-2xl font-semibold mb-6">Schedule a Consultation</h2>
-
-        {success && (
-          <p className={`mb-4 ${success.includes('successfully') ? 'text-green-400' : 'text-red-400'}`}>
-            {success}
-          </p>
-        )}
-
-        <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={handleSubmit}>
-          <div>
-            <label className="block text-sm font-medium mb-1">Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full p-2 bg-white/10 text-white border rounded-md"
-              placeholder="Your name"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full p-2 bg-white/10 text-white border rounded-md"
-              placeholder="Your email"
-              required
-            />
-          </div>
-          <div className="md:col-span-2">
-            <label className="block text-sm font-medium mb-1">Project Details</label>
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full p-2 bg-white/10 text-white border rounded-md"
-              rows="4"
-              placeholder="Tell us about your project..."
-              required
-            />
-          </div>
-          <div className="md:col-span-2">
-            <button
-              type="submit"
-              disabled={loading}
-              className={`bg-blue-600 text-white py-2 px-6 rounded-md hover:bg-blue-700 transition-colors ${
-                loading ? 'opacity-50 cursor-not-allowed' : ''
+          {feedback && (
+            <div
+              className={`mb-5 rounded-xl border p-3.5 text-sm ${
+                feedback.type === 'success'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                  : 'border-red-500/40 bg-red-500/10 text-red-300'
               }`}
             >
-              {loading ? 'Sending...' : 'Request Consultation'}
-            </button>
-          </div>
-        </form>
+              {feedback.text}
+            </div>
+          )}
+
+          <form className="grid grid-cols-1 gap-5 md:grid-cols-2" onSubmit={handleSubmit}>
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-zinc-300">Name</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-zinc-300">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                placeholder="you@company.com"
+                required
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="mb-1.5 block text-xs font-medium text-zinc-300">Project Details</label>
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                rows="4"
+                placeholder="Describe tolerances, target materials, batch size, or timeline..."
+                required
+              />
+            </div>
+            <div className="md:col-span-2">
+              <button
+                type="submit"
+                disabled={loading}
+                className="rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {loading ? 'Sending Inquiry...' : 'Request Consultation'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

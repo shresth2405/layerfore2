@@ -1,104 +1,142 @@
 'use client';
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import ProductCard from '@/components/ProductCard';
 import Link from 'next/link';
-// import { products } from '@/data/products';
-
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL
+import { getBackendUrl } from '@/lib/backendUrl';
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const [filters, setFilters] = useState({
     category: 'all',
-    material: 'all',
-    priceRange: 'all'
+    priceRange: 'all',
   });
 
   useEffect(() => {
     const getProducts = async () => {
+      setLoading(true);
+      setError('');
       try {
-        const res = await fetch(`${BACKEND_URL}/product/getAll`, {
-          credentials: "include", // optional, if your API needs auth cookies
-          cache: "no-store" // or use next: { revalidate: 60 } in server components
+        const res = await axios.get(`${getBackendUrl()}/product/getAll`, {
+          withCredentials: true,
         });
-        // console.log(res)
-        if (!res.ok) throw new Error("Failed to fetch products");
-        const data = await res.json();
-        // console.log("Data:",data.data)
-        setProducts(data.data || []); // make sure your backend returns { products: [...] }
-      } catch (error) {
-        console.error("Error loading products:", error);
+        setProducts(res.data?.data || []);
+      } catch (err) {
+        console.error('Error loading products:', err);
+        setError('Unable to load catalog right now. Please refresh.');
+      } finally {
+        setLoading(false);
       }
     };
 
     getProducts();
   }, []);
 
-  const filteredProducts = products.filter(product => {
+  const filteredProducts = products.filter((product) => {
     if (filters.category !== 'all' && product.category !== filters.category) return false;
-    // if (filters.material !== 'all' && !product.materials.includes(filters.material)) return false;
     if (filters.priceRange !== 'all') {
       const [min, max] = filters.priceRange.split('-').map(Number);
       if (product.price < min || product.price > max) return false;
     }
     return true;
   });
-  console.log("Filtered Products:", filteredProducts);
-  // const allMaterials = [...new Set(products.flatMap(p => p.materials))];
-  const allCategories = [...new Set(products.map(p => p.category))];
+
+  const allCategories = [...new Set(products.map((p) => p.category).filter(Boolean))];
   const priceRanges = ['0-200', '200-400', '400-1000'];
 
   return (
-    <div className="min-h-screen py-16 px-4 bg-black text-white">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8">Our Products</h1>
+    <div className="min-h-screen bg-[#080a0f] py-10 px-4 sm:px-6 text-zinc-100">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+              Hardware &amp; Print Packages
+            </p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Product Catalog
+            </h1>
+          </div>
 
-        {/* Filters */}
-        <div className="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <select
-            className="bg-gray-800 text-white rounded-lg p-2"
-            value={filters.category}
-            onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-          >
-            <option value="all">All Categories</option>
-            {allCategories.map(cat => (
-              <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
-            ))}
-          </select>
-          {/* 
-          <select
-            className="bg-gray-800 text-white rounded-lg p-2"
-            value={filters.material}
-            onChange={(e) => setFilters({ ...filters, material: e.target.value })}
-          >
-            <option value="all">All Materials</option>
-            {allMaterials.map(mat => (
-              <option key={mat} value={mat}>{mat}</option>
-            ))}
-          </select> */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:w-auto">
+            <select
+              aria-label="Filter by category"
+              className="rounded-lg border border-white/10 bg-[#11151d] px-3.5 py-2 text-sm text-zinc-100 focus:border-amber-400/60 focus:outline-none"
+              value={filters.category}
+              onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+            >
+              <option value="all">All Categories</option>
+              {allCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                </option>
+              ))}
+            </select>
 
-          <select
-            className="bg-gray-800 text-white rounded-lg p-2"
-            value={filters.priceRange}
-            onChange={(e) => setFilters({ ...filters, priceRange: e.target.value })}
-          >
-            <option value="all">All Prices</option>
-            {priceRanges.map(range => (
-              <option key={range} value={range}>${range}</option>
-            ))}
-          </select>
+            <select
+              aria-label="Filter by price range"
+              className="rounded-lg border border-white/10 bg-[#11151d] px-3.5 py-2 text-sm text-zinc-100 focus:border-amber-400/60 focus:outline-none"
+              value={filters.priceRange}
+              onChange={(e) => setFilters({ ...filters, priceRange: e.target.value })}
+            >
+              <option value="all">All Prices</option>
+              {priceRanges.map((range) => (
+                <option key={range} value={range}>
+                  ₹{range.replace('-', ' – ₹')}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((product) => (
-            <Link key={product._id} href={`/products/${product._id}`} passHref>
-              <ProductCard product={product} />
-            </Link>
-          ))}
-        </div>
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+            {error}
+          </div>
+        )}
+
+        {loading ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 4, 5, 6].map((idx) => (
+              <div
+                key={idx}
+                className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#11151d] animate-pulse"
+              >
+                <div className="aspect-[4/3] bg-white/[0.04]" />
+                <div className="space-y-3 p-5">
+                  <div className="h-3 w-24 rounded bg-white/[0.08]" />
+                  <div className="h-5 w-3/4 rounded bg-white/[0.08]" />
+                  <div className="h-4 w-full rounded bg-white/[0.05]" />
+                  <div className="mt-4 flex justify-between pt-3 border-t border-white/[0.06]">
+                    <div className="h-5 w-20 rounded bg-white/[0.08]" />
+                    <div className="h-8 w-24 rounded-lg bg-white/[0.08]" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="rounded-xl border border-white/[0.08] bg-[#11151d] p-12 text-center">
+            <p className="text-sm text-zinc-400">No products match the selected filters.</p>
+            <button
+              type="button"
+              onClick={() => setFilters({ category: 'all', priceRange: 'all' })}
+              className="mt-4 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-200 hover:border-white/30"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product) => (
+              <Link key={product._id} href={`/products/${product._id}`} className="block">
+                <ProductCard product={product} />
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

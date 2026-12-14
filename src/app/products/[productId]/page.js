@@ -1,13 +1,27 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import MagicBento from '../../../components/MagicBento';
+import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
+import Link from 'next/link';
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useCart } from '@/context/CartContext';
+import { getBackendUrl } from '@/lib/backendUrl';
 
 const ModelViewer = dynamic(() => import('../../../components/ModelViewer'), { ssr: false });
+
+const CATEGORY_FALLBACK = {
+  printing: '/images/product-printing.jpg',
+  prototyping: '/images/product-prototyping.jpg',
+  manufacturing: '/images/product-manufacturing.jpg',
+};
+
+function resolveImage(url, category) {
+  if (!url || ['/window.svg', '/globe.svg', '/file.svg', '/LayerForge.png'].includes(url)) {
+    return CATEGORY_FALLBACK[category] || '/images/product-printing.jpg';
+  }
+  return url;
+}
 
 export default function ProductPage() {
   const router = useRouter();
@@ -15,155 +29,217 @@ export default function ProductPage() {
   const productId = params?.productId;
 
   const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [modelUrl, setModelUrl] = useState(null);
+  const [loadingModel, setLoadingModel] = useState(false);
   const [show3DModel, setShow3DModel] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [viewerError, setViewerError] = useState('');
 
   const { addToCart } = useCart();
-  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   useEffect(() => {
     const fetchProduct = async () => {
+      setLoading(true);
       try {
-        const res = await axios.get(`${BACKEND_URL}/product/getProduct/${productId}`);
-        setProduct(res.data.data);
-        setSelectedImage(res.data.data.thumbnail || res.data.data.images?.[0]);
+        const res = await axios.get(`${getBackendUrl()}/product/getProduct/${productId}`);
+        const item = res.data.data;
+        setProduct(item);
+        const primary = resolveImage(item?.thumbnail || item?.images?.[0], item?.category);
+        setSelectedImage(primary);
       } catch (err) {
-        console.error("Error fetching product:", err);
+        console.error('Error fetching product:', err);
+      } finally {
+        setLoading(false);
       }
     };
     if (productId) fetchProduct();
   }, [productId]);
 
   const handleView3D = async () => {
+    setViewerError('');
+    setLoadingModel(true);
     try {
-      const res = await axios.get(`${BACKEND_URL}/product/load3d/${productId}`);
+      const res = await axios.get(`${getBackendUrl()}/product/load3d/${productId}`);
       setModelUrl(res.data.data.modelUrl);
       setShow3DModel(true);
     } catch (err) {
-      console.error("Error loading 3D model:", err);
+      console.error('Error loading 3D model:', err);
+      setViewerError('Interactive 3D geometry is unavailable for this item.');
+    } finally {
+      setLoadingModel(false);
     }
   };
 
-  if (!product) {
+  if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white px-4">
-        <p className="text-xl font-medium animate-pulse">Loading product...</p>
+      <div className="min-h-screen bg-[#080a0f] px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 gap-12 lg:grid-cols-2 animate-pulse">
+          <div className="aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#11151d]" />
+          <div className="space-y-4 py-6">
+            <div className="h-3 w-28 rounded bg-white/10" />
+            <div className="h-10 w-3/4 rounded bg-white/10" />
+            <div className="h-8 w-36 rounded bg-white/10" />
+            <div className="h-24 w-full rounded bg-white/5" />
+            <div className="h-12 w-48 rounded-lg bg-white/10" />
+          </div>
+        </div>
       </div>
     );
   }
 
-  const cardData = [
-    {
-      title: "Specifications",
-      description:
-        typeof product.description === "object"
-          ? Object.entries(product.description || {})
-              .map(([k, v]) => `${k}: ${v}`)
-              .join('\n')
-          : product.description,
-      label: "Technical Details"
-    }
-  ];
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-[#080a0f] px-4 py-20 text-center text-zinc-300">
+        <p className="text-lg font-semibold text-white">Product not found</p>
+        <Link
+          href="/products"
+          className="mt-4 inline-block rounded-lg border border-white/15 px-4 py-2 text-sm text-zinc-200 hover:border-white/30"
+        >
+          Back to Catalog
+        </Link>
+      </div>
+    );
+  }
+
+  const normalizedImages = (product.images?.length ? product.images : [product.thumbnail]).map((img) =>
+    resolveImage(img, product.category)
+  );
+  const uniqueImages = [...new Set(normalizedImages)];
+  const specEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white antialiased">
-      
-      {/* Top Section - Gallery + Info */}
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-16">
-        
-        {/* Image Gallery */}
-        <div>
-          <div className="w-full h-[450px] rounded-xl overflow-hidden border border-gray-700 shadow-lg bg-black mb-4 flex items-center justify-center">
-            <img
-              src={selectedImage}
-              alt={product.productName}
-              className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
-            />
-          </div>
-          {product.images?.length > 1 && (
-            <div className="flex gap-3 overflow-x-auto">
-              {product.images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImage(img)}
-                  className={`flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition ${
-                    selectedImage === img ? 'border-indigo-500' : 'border-gray-700 hover:border-gray-500'
-                  }`}
-                >
-                  <img
-                    src={img}
-                    alt={`Thumbnail ${idx + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
+    <div className="min-h-screen bg-[#080a0f] text-zinc-100">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-zinc-200 mb-6">
+          &larr; Catalog
+        </Link>
+
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Gallery */}
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11151d]">
+              <img
+                src={selectedImage || resolveImage(product.thumbnail, product.category)}
+                alt={product.productName}
+                referrerPolicy="no-referrer"
+                className="aspect-[4/3] w-full object-cover"
+              />
             </div>
-          )}
-          <button
-            onClick={handleView3D}
-            className="mt-6 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold shadow-md focus:ring-4 focus:ring-indigo-400"
-          >
-            View 3D Model
-          </button>
-        </div>
 
-        {/* Product Details */}
-        <div className="flex flex-col justify-center space-y-6">
-          <div>
-            <p className="uppercase text-indigo-400 font-semibold">{product.category}</p>
-            <h1 className="text-5xl font-extrabold tracking-tight mb-2">{product.productName}</h1>
-            <p className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-red-400 bg-clip-text text-transparent">
-              ₹{product.price.toLocaleString('en-IN')}
-            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+              {uniqueImages.length > 1 ? (
+                <div className="flex gap-2.5 overflow-x-auto">
+                  {uniqueImages.map((img, idx) => (
+                    <button
+                      type="button"
+                      key={`${img}-${idx}`}
+                      onClick={() => setSelectedImage(img)}
+                      className={`h-16 w-20 flex-shrink-0 overflow-hidden rounded-lg border transition ${
+                        selectedImage === img
+                          ? 'border-amber-400'
+                          : 'border-white/10 opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={img} alt={`${product.productName} view ${idx + 1}`} className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div />
+              )}
+
+              <button
+                type="button"
+                onClick={handleView3D}
+                disabled={loadingModel}
+                className="rounded-lg border border-sky-400/40 bg-sky-500/10 px-4 py-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition-colors disabled:opacity-50"
+              >
+                {loadingModel ? 'Loading 3D Mesh...' : 'Inspect 3D Model'}
+              </button>
+            </div>
+            {viewerError && <p className="mt-2 text-xs text-amber-300">{viewerError}</p>}
           </div>
-          <p className="text-lg leading-relaxed whitespace-pre-line opacity-90">{product.description}</p>
-          <button
-            onClick={() => {
-              addToCart({
-                _id: product._id,
-                title: product.productName,
-                price: product.price,
-                thumbnail: product.thumbnail,
-                quantity: 1,
-              });
-              router.push('/cart');
-            }}
-            className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg text-lg font-semibold shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-400"
-          >
-            Add to Cart
-          </button>
+
+          {/* Product Details */}
+          <div className="lg:col-span-5 flex flex-col">
+            <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+              {product.category || 'Engineering'}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {product.productName}
+            </h1>
+            <p className="mt-4 font-mono text-3xl font-semibold text-zinc-100 tabular-nums">
+              ₹{Number(product.price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </p>
+
+            <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-zinc-300">
+              {typeof product.description === 'object'
+                ? Object.entries(product.description || {})
+                    .map(([k, v]) => `${k}: ${v}`)
+                    .join('\n')
+                : product.description}
+            </p>
+
+            {product.materials?.length > 0 && (
+              <div className="mt-6 border-t border-white/[0.08] pt-5">
+                <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                  Compatible Materials
+                </p>
+                <p className="text-sm text-zinc-200">{product.materials.join(' · ')}</p>
+              </div>
+            )}
+
+            {specEntries.length > 0 && (
+              <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#11151d] divide-y divide-white/[0.06]">
+                {specEntries.map(([key, val]) => (
+                  <div key={key} className="flex items-center justify-between px-4 py-2.5 text-sm">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      {key}
+                    </span>
+                    <span className="font-mono text-xs font-medium text-zinc-100">{String(val)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                addToCart({
+                  _id: product._id,
+                  title: product.productName,
+                  price: product.price,
+                  thumbnail: resolveImage(product.thumbnail, product.category),
+                  quantity: 1,
+                });
+                router.push('/cart');
+              }}
+              className="mt-8 w-full rounded-lg bg-amber-400 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+            >
+              Add to Cart &amp; Checkout
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Specifications Section */}
-      <div className="max-w-7xl mx-auto px-6 pb-20">
-        <MagicBento
-          cardData={cardData}
-          textAutoHide={false}
-          enableStars={true}
-          enableSpotlight={true}
-          enableBorderGlow={true}
-          spotlightRadius={400}
-          particleCount={15}
-          enableTilt={true}
-          glowColor="82, 0, 255"
-          clickEffect={true}
-          enableMagnetism={true}
-        />
-      </div>
-
-      {/* 3D Model Modal */}
+      {/* Interactive 3D Model Modal */}
       {show3DModel && modelUrl && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-6">
-          <div className="relative max-w-5xl w-full bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
-            <button
-              className="absolute top-4 right-4 text-white text-4xl font-bold hover:text-red-500 z-10 focus:outline-none"
-              onClick={() => setShow3DModel(false)}
-              aria-label="Close 3D Model Viewer"
-            >
-              &times;
-            </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-5xl rounded-2xl border border-white/10 bg-[#11151d] p-4 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between border-b border-white/[0.08] pb-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+                3D Geometry Inspector &middot; {product.productName}
+              </p>
+              <button
+                type="button"
+                className="rounded-lg border border-white/10 px-3 py-1 text-xs font-medium text-zinc-300 hover:text-white"
+                onClick={() => setShow3DModel(false)}
+                aria-label="Close 3D Model Viewer"
+              >
+                Close
+              </button>
+            </div>
             <ModelViewer url={modelUrl} />
           </div>
         </div>
