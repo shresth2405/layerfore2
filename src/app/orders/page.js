@@ -67,17 +67,17 @@ export default function OrdersPage() {
       case 'cancelled':
         return 'border-red-500/30 bg-red-500/10 text-red-300';
       default:
-        return 'border-amber-400/30 bg-amber-400/10 text-amber-300';
+        return 'border-yellow-400/30 bg-yellow-400/10 text-yellow-300';
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6">
+      <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6">
         <div className="mx-auto max-w-5xl space-y-4 animate-pulse">
           <div className="h-9 w-48 rounded bg-white/10" />
           {[1, 2].map((i) => (
-            <div key={i} className="h-44 rounded-xl border border-white/[0.08] bg-[#11151d]" />
+            <div key={i} className="h-44 rounded-xl border border-blue-400/20 bg-[#0d1c3d]" />
           ))}
         </div>
       </div>
@@ -85,10 +85,10 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+        <div className="mb-8 border-b border-blue-400/20 pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
             Fulfillment &amp; Invoices
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -103,11 +103,11 @@ export default function OrdersPage() {
         )}
 
         {authRequired ? (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center text-sm text-zinc-300">
+          <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-12 text-center text-sm text-zinc-300">
             Please sign in using the profile menu in the top-right to view your order history.
           </div>
         ) : orders.length === 0 ? (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center text-sm text-zinc-400">
+          <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-12 text-center text-sm text-zinc-400">
             You haven&apos;t placed any orders yet.
           </div>
         ) : (
@@ -115,9 +115,9 @@ export default function OrdersPage() {
             {orders.map((order) => (
               <div
                 key={order._id}
-                className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6"
+                className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-6"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-blue-400/20 pb-4">
                   <div>
                     <h2 className="font-mono text-base font-semibold text-white">
                       Order #{order._id.slice(-6)}
@@ -149,7 +149,7 @@ export default function OrdersPage() {
                           src={item.thumbnail || '/images/product-printing.jpg'}
                           alt={item.productName}
                           referrerPolicy="no-referrer"
-                          className="h-12 w-12 rounded-lg border border-white/10 object-cover bg-[#080a0f]"
+                          className="h-12 w-12 rounded-lg border border-white/10 object-cover bg-[#071126]"
                         />
                         <div>
                           <p className="text-sm font-medium text-white">{item.productName}</p>
@@ -165,7 +165,7 @@ export default function OrdersPage() {
                   ))}
                 </div>
 
-                <div className="border-t border-white/[0.08] pt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="border-t border-blue-400/20 pt-4 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-6 text-sm">
                     <span className="text-zinc-400">
                       Items: <strong className="font-mono text-white tabular-nums">{order.totalItems}</strong>
@@ -192,7 +192,7 @@ export default function OrdersPage() {
                         type="button"
                         onClick={() => handleSyncPayment(order._id)}
                         disabled={syncingId === order._id}
-                        className="rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:opacity-50"
+                        className="rounded-lg bg-yellow-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors disabled:opacity-50"
                       >
                         {syncingId === order._id ? 'Checking Razorpay...' : 'Verify Payment Status'}
                       </button>

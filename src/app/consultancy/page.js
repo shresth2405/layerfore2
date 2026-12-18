@@ -67,10 +67,10 @@ export default function ConsultancyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+        <div className="mb-8 border-b border-blue-400/20 pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
             Engineering Advisory
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -85,16 +85,16 @@ export default function ConsultancyPage() {
           {PILLARS.map((item) => (
             <div
               key={item.code}
-              className="rounded-xl border border-white/[0.08] bg-[#11151d] p-6"
+              className="rounded-xl border border-blue-400/20 bg-[#0d1c3d] p-6"
             >
-              <span className="font-mono text-xs font-semibold text-amber-400">{item.code}</span>
+              <span className="font-mono text-xs font-semibold text-yellow-400">{item.code}</span>
               <h2 className="mt-3 text-lg font-semibold text-white">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6 sm:p-8">
+        <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-6 sm:p-8">
           <h2 className="text-xl font-semibold text-white mb-1">Schedule a Consultation</h2>
           <p className="text-xs text-zinc-400 mb-6">
             Send your project requirements and our engineering team will respond via email.
@@ -119,7 +119,7 @@ export default function ConsultancyPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                 placeholder="Your full name"
                 required
               />
@@ -130,7 +130,7 @@ export default function ConsultancyPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                 placeholder="you@company.com"
                 required
               />
@@ -140,7 +140,7 @@ export default function ConsultancyPage() {
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                 rows="4"
                 placeholder="Describe tolerances, target materials, batch size, or timeline..."
                 required
@@ -150,7 +150,7 @@ export default function ConsultancyPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-yellow-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? 'Sending Inquiry...' : 'Request Consultation'}
               </button>

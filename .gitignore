@@ -12,9 +12,11 @@
 
 # testing
 /coverage
+/tests/
 
 # next.js
 /.next/
+/.next-dev/
 /out/
 
 # production
@@ -42,4 +44,3 @@ next-env.d.ts
 
 # local runtime store & uploads
 /.data/
-

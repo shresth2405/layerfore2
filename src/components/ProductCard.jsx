@@ -74,9 +74,9 @@ export default function ProductCard({
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#11151d] transition-colors duration-200 hover:border-amber-400/30"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-blue-400/20 bg-[#0d1c3d] transition-colors duration-200 hover:border-yellow-400/60"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0c0f15] border-b border-white/[0.06]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#091530] border-b border-blue-400/15">
         {!imgFailed ? (
           <img
             src={imageSrc}
@@ -86,7 +86,7 @@ export default function ProductCard({
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-zinc-500">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-blue-300/60">
             <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
               <path d="M3 7l9 5 9-5M12 22V12" />
@@ -97,25 +97,25 @@ export default function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400">
-          <span className="text-amber-400">{categoryLabel}</span>
+        <div className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-blue-300">
+          <span className="text-yellow-400">{categoryLabel}</span>
           {materialLabel && (
             <>
-              <span className="text-zinc-600">&middot;</span>
+              <span className="text-blue-400/40">&middot;</span>
               <span className="truncate">{materialLabel}</span>
             </>
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-zinc-100 leading-snug mb-1.5 group-hover:text-white transition-colors">
+        <h3 className="text-base font-semibold text-white leading-snug mb-1.5">
           {title}
         </h3>
-        <p className="text-sm text-zinc-400 line-clamp-2 leading-relaxed mb-5">
+        <p className="text-sm text-slate-300 line-clamp-2 leading-relaxed mb-5">
           {description}
         </p>
 
-        <div className="mt-auto flex items-center justify-between pt-3 border-t border-white/[0.06]">
-          <span className="font-mono text-lg font-semibold text-zinc-100 tabular-nums">
+        <div className="mt-auto flex items-center justify-between pt-3 border-t border-blue-400/15">
+          <span className="font-mono text-lg font-semibold text-white tabular-nums">
             ₹{Number(price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </span>
           <button
@@ -123,8 +123,8 @@ export default function ProductCard({
             onClick={handleAddToCart}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.96] ${
               added
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-amber-400 text-zinc-950 hover:bg-amber-300'
+                ? 'bg-blue-500/20 text-yellow-300 border border-yellow-400/50'
+                : 'bg-yellow-400 text-slate-950 hover:bg-yellow-300'
             }`}
           >
             {added ? 'Added' : 'Add to Cart'}

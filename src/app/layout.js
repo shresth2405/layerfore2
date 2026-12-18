@@ -1,21 +1,8 @@
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from '@/components/Navigation';
 import TopLoadingBar from '@/components/TopLoadingBar';
 import PageTransition from '@/components/PageTransition';
 import { CartProvider } from '@/context/CartContext';
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata = {
   title: "LayerForge — Industrial 3D Printing & Rapid Prototyping",
@@ -27,7 +14,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${jakarta.variable} ${jetbrains.variable} antialiased relative min-h-screen bg-[#080a0f] text-zinc-100 selection:bg-amber-400/25 selection:text-amber-200`}
+        className="antialiased relative min-h-screen bg-[#071126] text-slate-100 selection:bg-yellow-400/25 selection:text-yellow-200"
         suppressHydrationWarning
       >
         <CartProvider>

@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'layerforge-data')
+  : path.resolve(process.cwd(), '.data');
 const DB_PATH = path.resolve(DATA_DIR, 'layerforge-db.json');
 const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
 

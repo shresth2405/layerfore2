@@ -48,11 +48,11 @@ export default function ProductsPage() {
   const priceRanges = ['0-200', '200-400', '400-1000'];
 
   return (
-    <div className="min-h-screen bg-[#080a0f] py-10 px-4 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] py-10 px-4 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-blue-400/20 pb-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
               Hardware &amp; Print Packages
             </p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -63,7 +63,7 @@ export default function ProductsPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:w-auto">
             <select
               aria-label="Filter by category"
-              className="rounded-lg border border-white/10 bg-[#11151d] px-3.5 py-2 text-sm text-zinc-100 focus:border-amber-400/60 focus:outline-none"
+              className="rounded-lg border border-white/10 bg-[#0d1c3d] px-3.5 py-2 text-sm text-zinc-100 focus:border-yellow-400/60 focus:outline-none"
               value={filters.category}
               onChange={(e) => setFilters({ ...filters, category: e.target.value })}
             >
@@ -77,7 +77,7 @@ export default function ProductsPage() {
 
             <select
               aria-label="Filter by price range"
-              className="rounded-lg border border-white/10 bg-[#11151d] px-3.5 py-2 text-sm text-zinc-100 focus:border-amber-400/60 focus:outline-none"
+              className="rounded-lg border border-white/10 bg-[#0d1c3d] px-3.5 py-2 text-sm text-zinc-100 focus:border-yellow-400/60 focus:outline-none"
               value={filters.priceRange}
               onChange={(e) => setFilters({ ...filters, priceRange: e.target.value })}
             >
@@ -102,7 +102,7 @@ export default function ProductsPage() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#11151d] animate-pulse"
+                className="overflow-hidden rounded-xl border border-blue-400/20 bg-[#0d1c3d] animate-pulse"
               >
                 <div className="aspect-[4/3] bg-white/[0.04]" />
                 <div className="space-y-3 p-5">
@@ -118,7 +118,7 @@ export default function ProductsPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-xl border border-white/[0.08] bg-[#11151d] p-12 text-center">
+          <div className="rounded-xl border border-blue-400/20 bg-[#0d1c3d] p-12 text-center">
             <p className="text-sm text-zinc-400">No products match the selected filters.</p>
             <button
               type="button"

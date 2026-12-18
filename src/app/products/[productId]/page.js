@@ -73,9 +73,9 @@ export default function ProductPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080a0f] px-4 py-12 sm:px-6">
+      <div className="min-h-screen bg-[#071126] px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-7xl grid grid-cols-1 gap-12 lg:grid-cols-2 animate-pulse">
-          <div className="aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#11151d]" />
+          <div className="aspect-[4/3] rounded-2xl border border-blue-400/20 bg-[#0d1c3d]" />
           <div className="space-y-4 py-6">
             <div className="h-3 w-28 rounded bg-white/10" />
             <div className="h-10 w-3/4 rounded bg-white/10" />
@@ -90,7 +90,7 @@ export default function ProductPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#080a0f] px-4 py-20 text-center text-zinc-300">
+      <div className="min-h-screen bg-[#071126] px-4 py-20 text-center text-zinc-300">
         <p className="text-lg font-semibold text-white">Product not found</p>
         <Link
           href="/products"
@@ -109,7 +109,7 @@ export default function ProductPage() {
   const specEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
 
   return (
-    <div className="min-h-screen bg-[#080a0f] text-zinc-100">
+    <div className="min-h-screen bg-[#071126] text-zinc-100">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-zinc-200 mb-6">
           &larr; Catalog
@@ -118,7 +118,7 @@ export default function ProductPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Gallery */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11151d]">
+            <div className="overflow-hidden rounded-2xl border border-blue-400/20 bg-[#0d1c3d]">
               <img
                 src={selectedImage || resolveImage(product.thumbnail, product.category)}
                 alt={product.productName}
@@ -137,7 +137,7 @@ export default function ProductPage() {
                       onClick={() => setSelectedImage(img)}
                       className={`h-16 w-20 flex-shrink-0 overflow-hidden rounded-lg border transition ${
                         selectedImage === img
-                          ? 'border-amber-400'
+                          ? 'border-yellow-400'
                           : 'border-white/10 opacity-70 hover:opacity-100'
                       }`}
                     >
@@ -158,12 +158,12 @@ export default function ProductPage() {
                 {loadingModel ? 'Loading 3D Mesh...' : 'Inspect 3D Model'}
               </button>
             </div>
-            {viewerError && <p className="mt-2 text-xs text-amber-300">{viewerError}</p>}
+            {viewerError && <p className="mt-2 text-xs text-yellow-300">{viewerError}</p>}
           </div>
 
           {/* Product Details */}
           <div className="lg:col-span-5 flex flex-col">
-            <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
               {product.category || 'Engineering'}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -182,7 +182,7 @@ export default function ProductPage() {
             </p>
 
             {product.materials?.length > 0 && (
-              <div className="mt-6 border-t border-white/[0.08] pt-5">
+              <div className="mt-6 border-t border-blue-400/20 pt-5">
                 <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">
                   Compatible Materials
                 </p>
@@ -191,7 +191,7 @@ export default function ProductPage() {
             )}
 
             {specEntries.length > 0 && (
-              <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#11151d] divide-y divide-white/[0.06]">
+              <div className="mt-5 rounded-xl border border-blue-400/20 bg-[#0d1c3d] divide-y divide-white/[0.06]">
                 {specEntries.map(([key, val]) => (
                   <div key={key} className="flex items-center justify-between px-4 py-2.5 text-sm">
                     <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
@@ -215,7 +215,7 @@ export default function ProductPage() {
                 });
                 router.push('/cart');
               }}
-              className="mt-8 w-full rounded-lg bg-amber-400 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+              className="mt-8 w-full rounded-lg bg-yellow-400 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors"
             >
               Add to Cart &amp; Checkout
             </button>
@@ -226,8 +226,8 @@ export default function ProductPage() {
       {/* Interactive 3D Model Modal */}
       {show3DModel && modelUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-5xl rounded-2xl border border-white/10 bg-[#11151d] p-4 shadow-2xl">
-            <div className="mb-3 flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="relative w-full max-w-5xl rounded-2xl border border-white/10 bg-[#0d1c3d] p-4 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between border-b border-blue-400/20 pb-3">
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-300">
                 3D Geometry Inspector &middot; {product.productName}
               </p>

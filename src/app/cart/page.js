@@ -216,7 +216,7 @@ export default function CartPage() {
           },
         },
         theme: {
-          color: '#FCB41F',
+          color: '#2563EB',
         },
       };
 
@@ -242,10 +242,10 @@ export default function CartPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">Checkout</p>
+        <div className="mb-8 border-b border-blue-400/20 pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">Checkout</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Shopping Cart
           </h1>
@@ -269,11 +269,11 @@ export default function CartPage() {
         )}
 
         {cart.length === 0 ? (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center">
+          <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-12 text-center">
             <p className="text-base text-zinc-300">Your cart is currently empty.</p>
             <Link
               href="/products"
-              className="mt-5 inline-block rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+              className="mt-5 inline-block rounded-lg bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors"
             >
               Browse Catalog
             </Link>
@@ -284,7 +284,7 @@ export default function CartPage() {
               {cart.map((item) => (
                 <div
                   key={item._id}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#11151d] p-4 sm:p-5"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-blue-400/20 bg-[#0d1c3d] p-4 sm:p-5"
                 >
                   <div className="min-w-0">
                     <h3 className="truncate text-sm font-semibold text-white sm:text-base">
@@ -296,7 +296,7 @@ export default function CartPage() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center rounded-lg border border-white/10 bg-[#080a0f]">
+                    <div className="flex items-center rounded-lg border border-white/10 bg-[#071126]">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item._id, item.quantity - 1)}
@@ -328,7 +328,7 @@ export default function CartPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6 space-y-5">
+              <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-6 space-y-5">
                 <h2 className="text-base font-semibold text-white">Order Summary</h2>
 
                 <div>
@@ -339,12 +339,12 @@ export default function CartPage() {
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                    className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                     placeholder="Enter your delivery address"
                   />
                 </div>
 
-                <div className="border-t border-white/[0.08] pt-4 flex items-center justify-between">
+                <div className="border-t border-blue-400/20 pt-4 flex items-center justify-between">
                   <span className="text-sm text-zinc-400">Total Payable</span>
                   <span className="font-mono text-2xl font-bold text-white tabular-nums">
                     ₹{total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -354,7 +354,7 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={handleCheckout}
-                  className="w-full rounded-lg bg-amber-400 py-3 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:opacity-50"
+                  className="w-full rounded-lg bg-yellow-400 py-3 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors disabled:opacity-50"
                   disabled={cart.length === 0 || processing || verifying}
                 >
                   {verifying
@@ -370,7 +370,7 @@ export default function CartPage() {
 
         {sandboxOrder && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-            <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11151d] p-6 text-white space-y-4 shadow-2xl">
+            <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0d1c3d] p-6 text-white space-y-4 shadow-2xl">
               <h2 className="text-xl font-bold">LayerForge Checkout</h2>
               <p className="font-mono text-sm text-zinc-300 tabular-nums">
                 Order #{sandboxOrder.order._id.slice(-6)} &middot; Total ₹{sandboxOrder.order.totalAmount.toFixed(2)}
@@ -388,7 +388,7 @@ export default function CartPage() {
                       signature: 'sandbox_verified',
                     })
                   }
-                  className="flex-1 rounded-lg bg-amber-400 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+                  className="flex-1 rounded-lg bg-yellow-400 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors"
                 >
                   Complete Payment
                 </button>

@@ -199,7 +199,7 @@ export default function TopLoadingBar() {
       className="fixed top-0 left-0 right-0 z-[100] h-[3px] pointer-events-none overflow-hidden"
     >
       <div
-        className="h-full w-full origin-left bg-gradient-to-r from-amber-400 via-sky-400 to-amber-300 shadow-[0_0_10px_rgba(252,180,31,0.65)] transition-[transform,opacity] duration-200 ease-out"
+        className="h-full w-full origin-left bg-gradient-to-r from-blue-500 via-sky-400 to-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.7)] transition-[transform,opacity] duration-200 ease-out"
         style={{
           transform: `scaleX(${progress / 100})`,
           opacity: visible ? 1 : 0,

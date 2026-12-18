@@ -95,10 +95,10 @@ export default function ThreeDPrintingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+        <div className="mb-8 border-b border-blue-400/20 pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
             Custom Fabrication
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -132,13 +132,13 @@ export default function ThreeDPrintingPage() {
               {...getRootProps({ className: 'dropzone' })}
               className={`cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${
                 isDragActive
-                  ? 'border-amber-400 bg-amber-400/10'
-                  : 'border-white/15 bg-[#11151d] hover:border-white/30'
+                  ? 'border-yellow-400 bg-yellow-400/10'
+                  : 'border-white/15 bg-[#0d1c3d] hover:border-white/30'
               }`}
             >
               <input {...getInputProps()} />
               <div className="pointer-events-none flex flex-col items-center">
-                <svg className="mb-3 h-9 w-9 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg className="mb-3 h-9 w-9 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M12 16V4m0 0l-4 4m4-4l4 4" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -154,7 +154,7 @@ export default function ThreeDPrintingPage() {
             </div>
 
             {file && fileUrl && (
-              <div className="mt-6 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11151d] p-4">
+              <div className="mt-6 overflow-hidden rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-4">
                 <div className="mb-3 flex items-center justify-between text-xs">
                   <span className="font-mono text-emerald-300">Loaded: {file.name}</span>
                   <span className="font-mono text-zinc-400 tabular-nums">
@@ -167,7 +167,7 @@ export default function ThreeDPrintingPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-6">
+            <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-6">
               <h2 className="text-lg font-semibold text-white mb-1">Print Parameters</h2>
               <p className="text-xs text-zinc-400 mb-5">Configure material, finish, and density.</p>
 
@@ -178,7 +178,7 @@ export default function ThreeDPrintingPage() {
                     type="text"
                     value={material}
                     onChange={(e) => setMaterial(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                    className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                     placeholder="e.g. PA12-CF, PLA, ABS, PETG"
                   />
                 </div>
@@ -188,7 +188,7 @@ export default function ThreeDPrintingPage() {
                     type="text"
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                    className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none"
                     placeholder="e.g. Matte Black, Amber"
                   />
                 </div>
@@ -199,7 +199,7 @@ export default function ThreeDPrintingPage() {
                       type="number"
                       value={infill}
                       onChange={(e) => setInfill(e.target.value)}
-                      className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none tabular-nums"
+                      className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none tabular-nums"
                       placeholder="e.g. 20"
                     />
                   </div>
@@ -210,7 +210,7 @@ export default function ThreeDPrintingPage() {
                       step="0.05"
                       value={layerHeight}
                       onChange={(e) => setLayerHeight(e.target.value)}
-                      className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none tabular-nums"
+                      className="w-full rounded-lg border border-white/10 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-yellow-400/60 focus:outline-none tabular-nums"
                       placeholder="e.g. 0.2"
                     />
                   </div>
@@ -224,7 +224,7 @@ export default function ThreeDPrintingPage() {
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full bg-amber-400 transition-[width] duration-150"
+                        className="h-full bg-yellow-400 transition-[width] duration-150"
                         style={{ width: `${Math.max(uploadProgress, 8)}%` }}
                       />
                     </div>
@@ -234,7 +234,7 @@ export default function ThreeDPrintingPage() {
                 <button
                   type="submit"
                   disabled={uploading}
-                  className="w-full rounded-lg bg-amber-400 py-3 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-lg bg-yellow-400 py-3 text-sm font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {uploading ? 'Submitting Request...' : 'Submit Print Request'}
                 </button>

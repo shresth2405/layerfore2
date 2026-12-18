@@ -45,11 +45,11 @@ export default function QuotationPage() {
   }, [getQuote]);
 
   return (
-    <div className="min-h-screen bg-[#080a0f] px-4 py-10 sm:px-6 text-zinc-100">
+    <div className="min-h-screen bg-[#071126] px-4 py-10 sm:px-6 text-zinc-100">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-blue-400/20 pb-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            <p className="font-mono text-xs uppercase tracking-widest text-yellow-400">
               Print Requests
             </p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -58,32 +58,32 @@ export default function QuotationPage() {
           </div>
           <Link
             href="/3d-printing"
-            className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+            className="rounded-lg bg-yellow-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-yellow-300 transition-colors"
           >
             New 3D Print Quote
           </Link>
         </div>
 
         {loading && (
-          <div className="h-56 rounded-2xl border border-white/[0.08] bg-[#11151d] animate-pulse" />
+          <div className="h-56 rounded-2xl border border-blue-400/20 bg-[#0d1c3d] animate-pulse" />
         )}
 
         {error && (
-          <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-6 text-sm text-amber-200">
+          <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/10 p-6 text-sm text-yellow-200">
             {error}
           </div>
         )}
 
         {!loading && !error && quotations.length === 0 && (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151d] p-12 text-center text-sm text-zinc-400">
+          <div className="rounded-2xl border border-blue-400/20 bg-[#0d1c3d] p-12 text-center text-sm text-zinc-400">
             No print quotations found yet. Upload a CAD mesh to receive an estimate.
           </div>
         )}
 
         {!loading && quotations.length > 0 && (
-          <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#11151d]">
+          <div className="overflow-x-auto rounded-2xl border border-blue-400/20 bg-[#0d1c3d]">
             <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-white/[0.08] bg-[#0b0e15] font-mono text-xs uppercase tracking-wider text-zinc-400">
+              <thead className="border-b border-blue-400/20 bg-[#091530] font-mono text-xs uppercase tracking-wider text-blue-200">
                 <tr>
                   <th className="px-4 py-3.5">Model</th>
                   <th className="px-4 py-3.5">Material</th>
@@ -120,7 +120,7 @@ export default function QuotationPage() {
                     <td className="px-4 py-3 font-mono text-zinc-300 tabular-nums">
                       {q.product?.layerHeight ? `${q.product.layerHeight} mm` : 'N/A'}
                     </td>
-                    <td className="px-4 py-3 font-mono font-medium text-amber-300 tabular-nums">
+                    <td className="px-4 py-3 font-mono font-medium text-yellow-300 tabular-nums">
                       {q.estimatedPrice ? `₹${q.estimatedPrice}` : 'Pending'}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs uppercase text-zinc-300">
@@ -152,8 +152,8 @@ export default function QuotationPage() {
 
         {modelUrl && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-            <div className="relative w-full max-w-4xl rounded-2xl border border-white/10 bg-[#11151d] p-4 shadow-2xl">
-              <div className="mb-3 flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <div className="relative w-full max-w-4xl rounded-2xl border border-white/10 bg-[#0d1c3d] p-4 shadow-2xl">
+              <div className="mb-3 flex items-center justify-between border-b border-blue-400/20 pb-3">
                 <p className="font-mono text-xs uppercase tracking-wider text-zinc-300">
                   Uploaded CAD Model
                 </p>

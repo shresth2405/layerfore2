@@ -136,10 +136,10 @@ export default function Navigation() {
 
   return (
     <div>
-      {/* 3-Zone Top Bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-white/[0.08] bg-[#080a0f]/85 backdrop-blur-md">
+      {/* Blue & Yellow 3-Zone Top Bar */}
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-blue-400/15 bg-[#071126]/90 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
-          {/* Left: Brand */}
+          {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 text-white shrink-0">
             <img
               src="/LayerForge.png"
@@ -148,11 +148,11 @@ export default function Navigation() {
               referrerPolicy="no-referrer"
             />
             <span className="text-base font-bold tracking-tight text-white">
-              Layer<span className="text-amber-400">Forge</span>
+              Layer<span className="text-yellow-400">Forge</span>
             </span>
           </Link>
 
-          {/* Center: Single-line navigation links */}
+          {/* Navigation links */}
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const isActive =
@@ -163,8 +163,8 @@ export default function Navigation() {
                   href={item.href}
                   className={`relative px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-white'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
+                      ? 'text-yellow-300'
+                      : 'text-blue-200/80 hover:text-white hover:bg-blue-500/10'
                   }`}
                 >
                   {item.label}
@@ -172,7 +172,7 @@ export default function Navigation() {
                     <motion.span
                       layoutId="nav-active-bar"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-amber-400"
+                      className="absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-yellow-400"
                     />
                   )}
                 </Link>
@@ -180,15 +180,15 @@ export default function Navigation() {
             })}
           </nav>
 
-          {/* Right: Cart & Account */}
+          {/* Cart & Account */}
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/cart"
               aria-label="Shopping cart"
               className={`relative flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
                 pathname === '/cart'
-                  ? 'border-amber-400/50 bg-amber-400/10 text-amber-300'
-                  : 'border-white/[0.08] bg-[#11151d] text-zinc-200 hover:border-white/20'
+                  ? 'border-yellow-400/60 bg-yellow-400/15 text-yellow-300'
+                  : 'border-blue-400/20 bg-[#0d1c3d] text-blue-100 hover:border-yellow-400/40'
               }`}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -198,7 +198,7 @@ export default function Navigation() {
               </svg>
               <span className="hidden sm:inline">Cart</span>
               {totalItems > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-zinc-950 tabular-nums">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-yellow-400 px-1.5 text-[11px] font-bold text-slate-950 tabular-nums">
                   {totalItems}
                 </span>
               )}
@@ -209,9 +209,9 @@ export default function Navigation() {
                 type="button"
                 aria-label="Account menu"
                 onClick={() => setIsProfileOpen((prev) => !prev)}
-                className="flex h-9 items-center gap-2 rounded-lg border border-white/[0.08] bg-[#11151d] px-2.5 text-sm text-zinc-200 hover:border-white/20 transition-colors"
+                className="flex h-9 items-center gap-2 rounded-lg border border-blue-400/20 bg-[#0d1c3d] px-2.5 text-sm text-blue-100 hover:border-yellow-400/40 transition-colors"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-400/15 text-xs font-semibold text-amber-300">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-yellow-400/15 text-xs font-semibold text-yellow-300">
                   {userInitial}
                 </span>
                 <span className="hidden lg:inline max-w-[110px] truncate text-xs font-medium">
@@ -220,14 +220,14 @@ export default function Navigation() {
               </button>
 
               {isProfileOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-white/10 bg-[#11151d] p-4 shadow-2xl">
-                  <div className="flex items-center gap-3 pb-3 border-b border-white/[0.08]">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400/15 text-sm font-bold text-amber-300">
+                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-blue-400/20 bg-[#0d1c3d] p-4 shadow-2xl">
+                  <div className="flex items-center gap-3 pb-3 border-b border-blue-400/15">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-400/15 text-sm font-bold text-yellow-300">
                       {userInitial}
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-white">{user}</p>
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-xs text-blue-200/70">
                         {user === 'Guest User' ? 'Sign in to place orders & quotes' : 'Authenticated customer'}
                       </p>
                     </div>
@@ -237,7 +237,7 @@ export default function Navigation() {
                       <>
                         <button
                           type="button"
-                          className="flex-1 rounded-lg bg-amber-400 px-3 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-300 transition-colors"
+                          className="flex-1 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-yellow-300 transition-colors"
                           onClick={() => {
                             setAuthError('');
                             setShowSignIn(true);
@@ -248,7 +248,7 @@ export default function Navigation() {
                         </button>
                         <button
                           type="button"
-                          className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] transition-colors"
+                          className="flex-1 rounded-lg border border-blue-400/25 bg-[#071126] px-3 py-2 text-xs font-medium text-blue-100 hover:border-yellow-400/40 transition-colors"
                           onClick={() => {
                             setAuthError('');
                             setShowSignUp(true);
@@ -261,7 +261,7 @@ export default function Navigation() {
                     ) : (
                       <button
                         type="button"
-                        className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/20 transition-colors"
+                        className="w-full rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/20 transition-colors"
                         onClick={handleLogout}
                       >
                         Sign Out
@@ -277,12 +277,12 @@ export default function Navigation() {
 
       {/* Sign In Modal */}
       {showSignIn && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-sm rounded-xl border border-white/10 bg-[#11151d] p-6 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040a17]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-sm rounded-xl border border-blue-400/25 bg-[#0d1c3d] p-6 text-white shadow-2xl">
             <h2 className="text-xl font-bold text-white mb-1">Sign In</h2>
-            <p className="text-xs text-zinc-400 mb-4">Access your quotations, 3D print jobs, and orders.</p>
+            <p className="text-xs text-blue-200/75 mb-4">Access your quotations, 3D print jobs, and orders.</p>
             {authError && (
-              <p className="mb-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              <p className="mb-3 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
                 {authError}
               </p>
             )}
@@ -293,7 +293,7 @@ export default function Navigation() {
                 onChange={(e) => setSignInUsername(e.target.value)}
                 placeholder="Username"
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <input
                 type="email"
@@ -301,7 +301,7 @@ export default function Navigation() {
                 onChange={(e) => setSignInEmail(e.target.value)}
                 placeholder="Email"
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <input
                 type="password"
@@ -309,28 +309,28 @@ export default function Navigation() {
                 onChange={(e) => setSignInPassword(e.target.value)}
                 placeholder="Password"
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-lg bg-amber-400 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:opacity-50"
+                className="w-full rounded-lg bg-yellow-400 py-2.5 text-sm font-semibold text-slate-950 hover:bg-yellow-300 transition-colors disabled:opacity-50"
               >
                 {submitting ? 'Signing in...' : 'Sign In'}
               </button>
               <button
                 type="button"
-                className="w-full py-1.5 text-xs text-zinc-400 hover:text-zinc-200"
+                className="w-full py-1.5 text-xs text-blue-200/70 hover:text-white"
                 onClick={() => setShowSignIn(false)}
               >
                 Cancel
               </button>
             </form>
-            <p className="mt-3 text-center text-xs text-zinc-400">
+            <p className="mt-3 text-center text-xs text-blue-200/75">
               New to LayerForge?{' '}
               <button
                 type="button"
-                className="text-amber-400 hover:underline"
+                className="text-yellow-400 hover:underline"
                 onClick={() => {
                   setAuthError('');
                   setShowSignIn(false);
@@ -346,12 +346,12 @@ export default function Navigation() {
 
       {/* Sign Up Modal */}
       {showSignUp && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-xl border border-white/10 bg-[#11151d] p-6 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040a17]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-xl border border-blue-400/25 bg-[#0d1c3d] p-6 text-white shadow-2xl">
             <h2 className="text-xl font-bold text-white mb-1">Create Account</h2>
-            <p className="text-xs text-zinc-400 mb-4">Set up your LayerForge shipping and billing profile.</p>
+            <p className="text-xs text-blue-200/75 mb-4">Set up your LayerForge shipping and billing profile.</p>
             {authError && (
-              <p className="mb-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              <p className="mb-3 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
                 {authError}
               </p>
             )}
@@ -362,7 +362,7 @@ export default function Navigation() {
                 onChange={(e) => setSignUpUsername(e.target.value)}
                 placeholder="Username"
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <input
                 type="email"
@@ -370,7 +370,7 @@ export default function Navigation() {
                 onChange={(e) => setSignUpEmail(e.target.value)}
                 placeholder="Email"
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <input
                 type="password"
@@ -379,7 +379,7 @@ export default function Navigation() {
                 placeholder="Password (min 6 chars)"
                 required
                 minLength={6}
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <input
                 type="text"
@@ -387,7 +387,7 @@ export default function Navigation() {
                 onChange={(e) => setSignUpHome(e.target.value)}
                 placeholder="Street / Unit No."
                 required
-                className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -396,7 +396,7 @@ export default function Navigation() {
                   onChange={(e) => setSignUpCity(e.target.value)}
                   placeholder="City"
                   required
-                  className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                  className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -404,7 +404,7 @@ export default function Navigation() {
                   onChange={(e) => setSignUpState(e.target.value)}
                   placeholder="State"
                   required
-                  className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                  className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -414,7 +414,7 @@ export default function Navigation() {
                   onChange={(e) => setSignUpCountry(e.target.value)}
                   placeholder="Country"
                   required
-                  className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                  className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -422,29 +422,29 @@ export default function Navigation() {
                   onChange={(e) => setSignUpPincode(e.target.value)}
                   placeholder="Pincode"
                   required
-                  className="w-full rounded-lg border border-white/10 bg-[#080a0f] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+                  className="w-full rounded-lg border border-blue-400/20 bg-[#071126] px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:border-yellow-400/70 focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-lg bg-amber-400 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors disabled:opacity-50"
+                className="w-full rounded-lg bg-yellow-400 py-2.5 text-sm font-semibold text-slate-950 hover:bg-yellow-300 transition-colors disabled:opacity-50"
               >
                 {submitting ? 'Creating account...' : 'Create Account'}
               </button>
               <button
                 type="button"
-                className="w-full py-1.5 text-xs text-zinc-400 hover:text-zinc-200"
+                className="w-full py-1.5 text-xs text-blue-200/70 hover:text-white"
                 onClick={() => setShowSignUp(false)}
               >
                 Cancel
               </button>
             </form>
-            <p className="mt-3 text-center text-xs text-zinc-400">
+            <p className="mt-3 text-center text-xs text-blue-200/75">
               Already have an account?{' '}
               <button
                 type="button"
-                className="text-amber-400 hover:underline"
+                className="text-yellow-400 hover:underline"
                 onClick={() => {
                   setAuthError('');
                   setShowSignUp(false);
@@ -458,9 +458,9 @@ export default function Navigation() {
         </div>
       )}
 
-      {/* Mobile Compact Bottom Navigation */}
+      {/* Mobile Bottom Navigation */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-[#080a0f]/95 backdrop-blur-md px-2 py-2"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-blue-400/20 bg-[#071126]/95 backdrop-blur-md px-2 py-2"
         aria-label="Mobile navigation"
       >
         <div className="flex items-center justify-around">
@@ -472,7 +472,7 @@ export default function Navigation() {
                 key={item.href}
                 href={item.href}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-medium ${
-                  isActive ? 'text-amber-400 bg-white/[0.06]' : 'text-zinc-400'
+                  isActive ? 'text-yellow-300 bg-blue-500/15' : 'text-blue-200/80'
                 }`}
               >
                 {item.label}

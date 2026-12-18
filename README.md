@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LayerForge
+
+LayerForge is a full-stack industrial 3D printing and hardware storefront built with **Next.js 15 (App Router)** and an integrated **Express 5 REST API**. Users can inspect interactive 3D STL/OBJ/GLB models in the browser, request custom 3D printing quotes, browse engineered hardware assemblies, manage orders and invoices, pay with Razorpay, and send technical consultancy inquiries.
+
+## Features
+
+- **Interactive 3D CAD Viewport**: Three.js (`@react-three/fiber` & `@react-three/drei`) STL/OBJ/GLB model inspection directly on the storefront, product pages, and quote submission workflows.
+- **Custom 3D Printing Quotes**: Drag-and-drop CAD upload via Multer + Cloudinary (with local fallback storage), automatic print estimate calculation, and live quotation tracking.
+- **E-Commerce & Razorpay Checkout**: Shopping cart, server-verified order pricing, Razorpay Checkout & HMAC signature verification (`/api/order/verify`), automatic payment status sync (`/api/order/sync/:orderId`), and downloadable order invoices.
+- **Customer Authentication**: JWT HTTP-only cookie authentication with `bcryptjs` password hashing.
+- **Consultancy & Contact Mail**: Email notifications delivered through Nodemailer (`/api/mail/send` & `/api/mail/contact`).
+- **MongoDB Atlas + Resilient Fallback**: Mongoose ODM connected to MongoDB Atlas with automatic fallback persistence when Atlas credentials are unavailable.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 15, React 19, Tailwind CSS v4, Framer Motion, Three.js |
+| Backend | Node.js, Express.js 5 |
+| Database | MongoDB Atlas, Mongoose |
+| Auth & Security | JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser` |
+| Uploads & Media | Multer, Cloudinary |
+| Payments | Razorpay |
+| Email | Nodemailer |
+| Tooling | ESLint, Prettier, Jest, Supertest, Nodemon |
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment variables**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+   Copy `.env.example` to `.env` and fill in your credentials:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   cp .env.example .env
+   ```
 
-## Learn More
+   Key variables in `.env.example`:
+   - `NEXT_PUBLIC_BACKEND_URL` (defaults to `/api` for same-origin requests)
+   - `MONGODB_URI`
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (runs in sandbox checkout mode when omitted)
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SERVICE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_TO`
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run the development server**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   The unified Next.js + Express server runs on `http://localhost:3000`.
 
-## Deploy on Vercel
+## Available Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Express + Next.js dev server with Nodemon |
+| `npm run build` | Build the production Next.js bundle |
+| `npm start` | Start the production server (`NODE_ENV=production node server.js`) |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run format` | Format source files with Prettier |
+| `npm test` | Run API test suite with Jest & Supertest |
